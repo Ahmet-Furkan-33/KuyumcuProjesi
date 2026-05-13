@@ -1,0 +1,131 @@
+﻿@model IEnumerable<Gold>
+@{
+    ViewData["Title"] = "Altın Stok Yönetimi";
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+        <div>
+            <h2 class="fw-bold text-dark"><i class="bi bi-gem text-warning"></i> Ürün Portföyü</h2>
+            <p class="text-muted">Stoktaki altın ürünlerini buradan yönetebilirsiniz.</p>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0 gold-card overflow-hidden">
+                    <div class="product-image-wrapper bg-light">
+                        @if (!string.IsNullOrEmpty(item.Image))
+                        {
+                            <img src="~/img/@item.Image" class="card-img-top" alt="@item.UrunAd" onerror="this.src='/img/no-image.png';">
+                        }
+                        else
+                        {
+                            <img src="~/img/no-image.png" class="card-img-top opacity-50" alt="Görsel Yok">
+                        }
+                        <span class="badge bg-dark-gold position-absolute top-0 end-0 m-3 shadow">@item.Ayar Ayar</span>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title fw-bold text-uppercase mb-0">@item.UrunAd</h5>
+                            <small class="text-muted fw-light">#@item.Id</small>
+                        </div>
+                        <p class="card-text text-muted small text-truncate-2">@item.Description</p>
+                        
+                        <div class="row g-2 mt-3">
+                            <div class="col-6">
+                                <div class="p-2 border rounded bg-white text-center">
+                                    <small class="d-block text-muted text-uppercase" style="font-size: 0.65rem;">Ağırlık</small>
+                                    <span class="fw-bold text-dark">@item.Gram gr</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-2 border rounded bg-white text-center">
+                                    <small class="d-block text-muted text-uppercase" style="font-size: 0.65rem;">Stok Durumu</small>
+                                    <span class="fw-bold @(item.Adet < 5 ? "text-danger" : "text-dark")">@item.Adet Adet</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer bg-white border-0 pb-3 pt-0">
+                        <div class="btn-group w-100 shadow-sm">
+                            <a href="/Gold/Edit/@item.Id" class="btn btn-outline-dark btn-sm">Düzenle</a>
+                            <a href="/Gold/Details/@item.Id" class="btn btn-outline-dark btn-sm">Detay</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    :root {
+        --gold-primary: #D4AF37;
+        --gold-dark: #B8860B;
+        --soft-gray: #f8f9fa;
+    }
+
+    /* Görsel Alanı Sabitleme */
+    .product-image-wrapper {
+        position: relative;
+        height: 220px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .product-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Resmi kesmeden/bozmadan alana yayar */
+        transition: transform 0.5s ease;
+    }
+
+    .gold-card:hover .product-image-wrapper img {
+        transform: scale(1.1);
+    }
+
+    .bg-dark-gold {
+        background-color: rgba(184, 134, 11, 0.9) !important;
+        color: white;
+    }
+
+    .gold-card {
+        transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+        border-radius: 12px;
+    }
+
+    .gold-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.12) !important;
+    }
+
+    .text-truncate-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        height: 3em;
+    }
+
+    .btn-gold {
+        background: linear-gradient(45deg, var(--gold-dark), var(--gold-primary));
+        color: white;
+        border: none;
+        font-weight: 600;
+    }
+
+    .btn-gold:hover {
+        background: linear-gradient(45deg, var(--gold-primary), var(--gold-dark));
+        color: white;
+        transform: translateY(-1px);
+    }
+
+    .text-warning { color: var(--gold-primary) !important; }
+</style>

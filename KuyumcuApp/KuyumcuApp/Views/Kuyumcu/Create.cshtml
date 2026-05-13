@@ -1,0 +1,76 @@
+@model Gold
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="card-header bg-dark text-white p-4">
+                    <h3 class="fw-bold mb-0 text-gold"><i class="bi bi-plus-circle me-2"></i>Yeni Ürün Kaydı</h3>
+                    <p class="text-white-50 small mb-0">Envantere yeni altın ürünü eklemek için formu doldurunuz.</p>
+                </div>
+                <div class="card-body p-4 bg-light">
+                    <form asp-action="Create" method="post">
+                        <div class="row g-3">
+                            <div class="col-md-12">
+                                <label class="form-label fw-bold">Ürün Adı</label>
+                                <input asp-for="UrunAd" class="form-control form-control-lg shadow-sm border-0" placeholder="Örn: 22 Ayar Bilezik">
+                                <span asp-validation-for="UrunAd" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Altın Ayarı</label>
+                                <select asp-for="Ayar" class="form-select shadow-sm border-0">
+                                    <option value="14">14 Ayar</option>
+                                    <option value="18">18 Ayar</option>
+                                    <option value="22">22 Ayar</option>
+                                    <option value="24">24 Ayar (Has)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Ağırlık (Gram)</label>
+                                <div class="input-group shadow-sm">
+                                    <input asp-for="Gram" class="form-control border-0" placeholder="0.00">
+                                    <span class="input-group-text bg-white border-0 text-muted">gr</span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Stok Adedi</label>
+                                <input asp-for="Adet" class="form-control shadow-sm border-0" placeholder="0">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Ürün Görsel Adı</label>
+                                <img asp-for="~/img/@Model.Image" class="form-control shadow-sm border-0" placeholder="resim.jpg">
+                                <small class="text-muted">wwwroot/img klasöründeki dosya adı.</small>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label class="form-label fw-bold">Ürün Açıklaması</label>
+                                <textarea asp-for="Description" class="form-control shadow-sm border-0" rows="3" placeholder="Ürün detaylarını buraya yazınız..."></textarea>
+                            </div>
+
+                            <div class="col-12 mt-4">
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-gold btn-lg flex-fill shadow">
+                                        <i class="bi bi-check2-circle me-2"></i>Ürünü Kaydet
+                                    </button>
+                                    <a asp-action="Index" class="btn btn-outline-dark btn-lg px-4 shadow-sm">İptal</a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .text-gold { color: #D4AF37 !important; }
+    .btn-gold { background-color: #D4AF37; color: white; border: none; transition: 0.3s; }
+    .btn-gold:hover { background-color: #B8860B; color: white; transform: translateY(-2px); }
+    .form-control:focus, .form-select:focus { 
+        box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+        border-color: #D4AF37;
+    }
+</style>

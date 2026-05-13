@@ -1,0 +1,88 @@
+@model Gold
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="row g-0">
+                    <div class="col-md-4 bg-dark d-flex align-items-center justify-content-center p-4">
+                        <div class="text-center text-white">
+                            <h5 class="mb-3 text-gold">Mevcut Görsel</h5>
+                            <img src="~/img/@(Model.Image ?? "no-image.png")" 
+                                 class="img-fluid rounded-3 shadow-sm border border-secondary" 
+                                 style="max-height: 300px; object-fit: cover;"
+                                 onerror="this.src='/img/no-image.png';">
+                            <p class="mt-3 small text-white-50">@Model.UrunAd</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <div class="card-body p-4 bg-light">
+                            <div class="mb-4">
+                                <h3 class="fw-bold mb-0 text-dark">Ürün Düzenle</h3>
+                                <p class="text-muted small">Ürün bilgilerini güncelledikten sonra kaydet butonuna basınız.</p>
+                            </div>
+
+                            <form asp-action="Edit" method="post">
+                                <input type="hidden" asp-for="Id" />
+                                
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label fw-bold">Ürün İsmi</label>
+                                        <input asp-for="UrunAd" class="form-control border-0 shadow-sm">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold">Altın Ayarı</label>
+                                        <select asp-for="Ayar" class="form-select border-0 shadow-sm">
+                                            <option value="14">14 Ayar</option>
+                                            <option value="18">18 Ayar</option>
+                                            <option value="22">22 Ayar</option>
+                                            <option value="24">24 Ayar</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold">Ağırlık (Gram)</label>
+                                        <input asp-for="Gram" class="form-control border-0 shadow-sm">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold">Stok Adedi</label>
+                                        <input asp-for="Adet" class="form-control border-0 shadow-sm">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold">Görsel Dosya Yolu</label>
+                                        <img asp-for="~/img/@Model.Image" class="form-control border-0 shadow-sm">
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label class="form-label fw-bold">Açıklama</label>
+                                        <textarea asp-for="Description" class="form-control border-0 shadow-sm" rows="3"></textarea>
+                                    </div>
+
+                                    <div class="col-12 mt-4">
+                                        <div class="d-flex gap-2">
+                                            <button type="submit" class="btn btn-gold px-5 py-2">
+                                                <i class="bi bi-save me-2"></i>Değişiklikleri Kaydet
+                                            </button>
+                                            <a asp-action="Index" class="btn btn-dark px-4 py-2">Listeye Dön</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .text-gold { color: #D4AF37 !important; }
+    .btn-gold { background-color: #D4AF37; color: white; border: none; font-weight: bold; }
+    .btn-gold:hover { background-color: #B8860B; color: white; }
+    .bg-light { background-color: #fcfcfc !important; }
+</style>

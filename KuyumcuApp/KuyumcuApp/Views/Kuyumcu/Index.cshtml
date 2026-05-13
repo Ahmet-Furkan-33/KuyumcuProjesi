@@ -1,0 +1,166 @@
+﻿@model IEnumerable<Gold>
+@{
+    ViewData["Title"] = "Altın Stok Yönetimi";
+}
+
+<div class="container mt-5">
+    <div class="row align-items-center mb-4 pb-3 border-bottom">
+        <div class="col-md-6">
+            <h2 class="fw-bold text-dark mb-0">
+                <i class="bi bi-safe2 text-gold me-2"></i>Stok & Portföy Yönetimi
+            </h2>
+            <p class="text-muted mb-0">Yücel Kuyumculuk ürün envanterini buradan kontrol edin.</p>
+        </div>
+        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+            <div class="btn-group shadow-sm">
+                <a href="/Kuyumcu/Create" class="btn btn-gold px-4">
+                    <i class="bi bi-plus-circle me-2"></i>Yeni Ürün
+                </a>
+                <a href="/Home/Index" class="btn btn-dark px-4">
+                    <i class="bi bi-house-door me-2"></i>Ana Sayfa
+                </a>
+                <button class="btn btn-outline-dark" onclick="window.print()">
+                    <i class="bi bi-printer"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0 gold-card overflow-hidden">
+                    <div class="product-img-container bg-light position-relative">
+                        @if (!string.IsNullOrEmpty(item.Image))
+                        {
+                            <img src="~/img/@item.Image" class="card-img-top" alt="@item.UrunAd" onerror="this.src='/img/no-image.png';">
+                        }
+                        else
+                        {
+                            <img src="~/img/no-image.png" class="card-img-top opacity-50" alt="Resim Yok">
+                        }
+                        <div class="ayar-badge shadow-sm">@item.Ayar Ayar</div>
+                    </div>
+
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title fw-bold text-uppercase mb-0 tracking-wide">@item.UrunAd</h5>
+                            <span class="text-muted small">ID: #@item.Id</span>
+                        </div>
+                        
+                        <p class="card-text text-muted small mb-4" style="height: 40px; overflow: hidden;">
+                            @item.Description
+                        </p>
+
+                        <div class="row g-2 mb-4">
+                            <div class="col-6">
+                                <div class="stat-box py-2 rounded-3 border text-center">
+                                    <small class="d-block text-muted text-uppercase ls-1">Ağırlık</small>
+                                    <span class="fw-bold">@item.Gram.ToString("N2") gr</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-box py-2 rounded-3 border text-center">
+                                    <small class="d-block text-muted text-uppercase ls-1">Mevcut Stok</small>
+                                    <span class="fw-bold @(item.Adet < 3 ? "text-danger" : "")">@item.Adet Adet</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <a href="/Kuyumcu/Edit/@item.Id" class="btn btn-soft-dark flex-fill">
+                                <i class="bi bi-pencil-square me-1"></i> Düzenle
+                            </a>
+                            <a href="/Kuyumcu/Details/@item.Id" class="btn btn-soft-gold flex-fill">
+                                <i class="bi bi-search me-1"></i> Detay
+                            </a>
+                            <a href="/Kuyumcu/Delete/@item.Id" class="btn btn-outline-danger px-3">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    :root {
+        --gold-main: #D4AF37;
+        --gold-hover: #B8860B;
+        --soft-bg: #fdfaf3;
+    }
+
+    body { background-color: #fcfcfc; }
+
+    /* Kart Tasarımı */
+    .gold-card {
+        border-radius: 18px;
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .gold-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1) !important;
+    }
+
+    /* Resim Konteyneri */
+    .product-img-container {
+        height: 250px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .product-img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .gold-card:hover .product-img-container img {
+        transform: scale(1.15);
+    }
+
+    /* Badge ve Kutucuklar */
+    .ayar-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: var(--gold-main);
+        color: white;
+        padding: 5px 15px;
+        border-radius: 50px;
+        font-weight: bold;
+        font-size: 0.85rem;
+    }
+
+    .stat-box { background-color: var(--soft-bg); }
+
+    .ls-1 { letter-spacing: 1px; font-size: 0.6rem; }
+
+    /* Butonlar */
+    .btn-gold {
+        background: var(--gold-main);
+        color: white;
+        font-weight: 600;
+        border: none;
+    }
+
+    .btn-gold:hover {
+        background: var(--gold-hover);
+        color: white;
+    }
+
+    .btn-soft-dark { background: #eee; color: #333; }
+    .btn-soft-dark:hover { background: #333; color: white; }
+
+    .btn-soft-gold { background: #fdf4d7; color: var(--gold-hover); font-weight: 600; }
+    .btn-soft-gold:hover { background: var(--gold-main); color: white; }
+
+    .text-gold { color: var(--gold-main) !important; }
+</style>
